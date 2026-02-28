@@ -1,0 +1,62 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import CategoryManager from "./pages/category/CategoryManagement";
+import AddCategoryForm from "./pages/category/AddCategory";
+import MenuManager from "./pages/menu/MenuManager";
+import KHRouter from "./KHRouter";
+import EmployeeManager from "./pages/NhanVien/staff";
+import OrderManager from "./pages/DonHang/orders";
+import OrderDetail from "./pages/DonHang/[id]/page";
+import AdminLayout from "./layouts/admin/AdminLayout";
+import TableManagement from "./pages/table-management/TableManagement";
+
+import PaymentScreen from "./pages/thungan/PaymentScreen";
+import Login from "./pages/auth/Login";
+import TableFormDialog from "./pages/table-management/TableFormUpdate";
+import Statistical from "./pages/statistical/Statistical";
+import StaffMobile from "./pages/StaffMobile/MenuStaff";
+import OrderMobile from "./pages/StaffMobile/OrderStaff";
+import StaffLayout from "./layouts/staff/StaffLayout";
+import MenuMobile from "./pages/StaffMobile/MenuStaff";
+import InforStaff from "./pages/StaffMobile/InforStaff";
+import MenuStaff from "./pages/StaffMobile/MenuStaff";
+import OrderStaff from "./pages/StaffMobile/OrderStaff";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Redirect directly to staff management */}
+        <Route path="/" element={<Navigate to="/admin/staff" replace />} />
+
+        {/* Admin routes without authentication */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="quanlybanan" element={<TableManagement />} />
+          <Route path="thongke" element={<Statistical />} />
+          <Route path="quanlydanhmuc" element={<CategoryManager />} />
+          <Route path="menu" element={<MenuManager />} />
+          <Route path="staff" element={<EmployeeManager />} />
+          <Route path="orders" element={<OrderManager/>} />
+          <Route path="orders/:id" element={<OrderDetail/>} />
+          {/* Add other admin routes here */}
+        </Route>
+
+        {/* Staff routes */}
+        <Route path="/nhanvien" element={<StaffLayout />}>
+          <Route path="menu" element={<MenuStaff />} />
+          <Route path="donhang" element={<OrderStaff />} />
+          <Route path="thongtincanhan" element={<InforStaff />} />
+        </Route>
+
+        {/* Customer routes */}
+        <Route path="/khachhang/*" element={<KHRouter />} />
+
+        {/* Other routes */}
+        <Route path="/thungan" element={<PaymentScreen />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

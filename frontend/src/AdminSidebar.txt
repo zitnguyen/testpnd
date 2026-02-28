@@ -1,0 +1,96 @@
+import {
+  Menu as MenuIcon,
+  Category as CategoryIcon,
+  ShoppingCart as ShoppingCartIcon,
+  Hotel as HotelIcon,
+  People as PeopleIcon,
+  BarChart as BarChartIcon,
+  ChevronLeft as ChevronLeftIcon,
+} from "@mui/icons-material";
+import { Link } from "react-router-dom";
+
+const menuItems = [
+  { icon: <MenuIcon fontSize="small" />, label: "Menu", url: "/admin/menu" },
+  {
+    icon: <CategoryIcon fontSize="small" />,
+    label: "Danh mục",
+    url: "/admin/quanlydanhmuc",
+  },
+  {
+    icon: <ShoppingCartIcon fontSize="small" />,
+    label: "Đơn hàng",
+    url: "/admin/orders",
+  },
+  {
+    icon: <HotelIcon fontSize="small" />,
+    label: "Bàn ăn",
+    url: "/admin/quanlybanan",
+  },
+  {
+    icon: <PeopleIcon fontSize="small" />,
+    label: "Nhân viên",
+    url: "/admin/staff",
+  },
+  {
+    icon: <BarChartIcon fontSize="small" />,
+    label: "Thống kê",
+    url: "/admin/thongke",
+  },
+];
+
+interface AdminSidebarProps {
+  collapsed: boolean;
+  setCollapsed: (value: boolean) => void;
+}
+
+export default function AdminSidebar({
+  collapsed,
+  setCollapsed,
+}: AdminSidebarProps) {
+  //const navigate = useNavigate();
+  return (
+    <aside
+      className={`relative ${
+        collapsed ? "w-20" : "w-60"
+      } bg-white border-r-2 border-gray-300 text-gray-800 shadow-lg flex flex-col transition-all duration-300`}
+    >
+      {/* Header */}
+      <div className="p-4 flex items-center gap-2">
+        <div className="w-10 h-10 rounded-full border flex items-center justify-center bg-gray-100 text-black">
+          👤
+        </div>
+        {!collapsed && <span className="font-semibold text-lg">Mr.Bea</span>}
+      </div>
+
+      {/* Toggle */}
+      <div
+        title={collapsed ? "Mở menu" : "Thu gọn menu"}
+        className={`absolute top-1/2 -translate-y-1/2 right-[-12px] bg-white rounded-full shadow p-1 cursor-pointer border transition-transform duration-300 ${
+          collapsed ? "rotate-180" : ""
+        }`}
+        onClick={() => setCollapsed(!collapsed)}
+      >
+        <ChevronLeftIcon className="text-gray-600" />
+      </div>
+
+      {/* Menu */}
+      <div>
+        <ul className="mt-1">
+          {menuItems.map((item, idx) => (
+            <Link
+              to={item.url}
+              key={idx}
+              className="flex items-center gap-3 px-4 py-3 cursor-pointer 
+                  hover:bg-[#DE6604] hover:text-white 
+                  hover:translate-x-2 hover:shadow-lg 
+                  transition rounded-md mx-2 my-1"
+            >
+              {item.icon}
+              {!collapsed && <span>{item.label}</span>}
+            </Link>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  );
+}
